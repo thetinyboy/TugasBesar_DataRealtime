@@ -1,0 +1,3 @@
+poll_id,run_id,started_at,received_at,status,n_received,n_new,n_duplicate,n_invalid,n_filtered,error_message,versi_tersimpan
+3,replay-58028b5b-40a3-4f54-a301-21a6794faab6,2026-12-04 16:58:54.954523+00:00,2026-12-04 16:58:54.966382+00:00,ok,307,19,285,0,3,,19
+4,replay-58028b5b-40a3-4f54-a301-21a6794faab6,2026-12-04 16:58:55.127292+00:00,2026-12-04 16:58:55.128013+00:00,ok,307,0,304,0,3,,0

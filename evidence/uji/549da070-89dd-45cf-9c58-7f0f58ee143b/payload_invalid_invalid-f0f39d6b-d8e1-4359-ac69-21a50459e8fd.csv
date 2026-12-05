@@ -1,0 +1,3 @@
+poll_id,run_id,started_at,received_at,status,n_received,n_new,n_duplicate,n_invalid,n_filtered,error_message,versi_tersimpan
+11,invalid-f0f39d6b-d8e1-4359-ac69-21a50459e8fd,2026-12-04 16:58:55.297638+00:00,2026-12-04 16:58:55.300782+00:00,error,0,0,0,0,0,ValueError: features harus berupa list,0
+12,invalid-f0f39d6b-d8e1-4359-ac69-21a50459e8fd,2026-12-04 16:58:55.307070+00:00,2026-12-04 16:58:55.314797+00:00,ok,2,1,0,1,0,,1

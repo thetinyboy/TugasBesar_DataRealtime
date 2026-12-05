@@ -1,0 +1,4 @@
+poll_id,run_id,started_at,received_at,status,n_received,n_new,n_duplicate,n_invalid,n_filtered,error_message,versi_tersimpan
+20,jaringan-81967efc-bdee-43cc-b230-be1375ecc330,2026-12-04 17:19:34.418543+00:00,2026-12-04 17:19:35.002710+00:00,ok,309,6,300,0,3,,6
+21,jaringan-81967efc-bdee-43cc-b230-be1375ecc330,2026-12-04 17:19:37.845490+00:00,,error,0,0,0,0,0,"Koneksi USGS/ConnectionError: HTTPSConnectionPool(host='earthquake.usgs.gov', port=443): Max retries exceeded with url: /earthquakes/feed/v1.0/summary/all_day.geojson (Caused by NameResolutionError(""HTTPSConnection(host='earthquake.usgs.gov', port=443): Failed to resolve 'earthquake.usgs.gov' ([Errno 11001] getaddrinfo failed)""))",0
+22,jaringan-81967efc-bdee-43cc-b230-be1375ecc330,2026-12-04 17:19:43.998416+00:00,2026-12-04 17:19:44.601554+00:00,ok,309,0,306,0,3,,0

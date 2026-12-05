@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "features": [{"type": "Feature", "id": "revisi-sintetis-41cca104-7117-49fc-b3c6-30f93f0afb35", "properties": {"type": "earthquake", "place": "Lokasi sintetis", "status": "reviewed", "time": 1735689600000, "updated": 1735689900000, "mag": 4.2}, "geometry": {"type": "Point", "coordinates": [110.4, -7.8, 70]}}]}
