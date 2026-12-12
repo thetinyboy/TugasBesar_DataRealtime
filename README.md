@@ -16,20 +16,20 @@ Nomor sel pada panduan ini dihitung dari awal notebook, termasuk sel Markdown.
 3. Jalankan sel 2 sampai 5 secara berurutan. Sel 2 memasang dependensi Python. Konfigurasi awal menggunakan pengguna postgres, host localhost, dan port 5432. Masukkan password PostgreSQL saat diminta di sel 5. Jika PGPASSWORD sudah diatur pada sesi lokal, notebook akan menggunakannya. Koneksi berhasil jika output menampilkan nama database gempa_usgs dan nama pengguna.
 4. Pastikan internet aktif, lalu jalankan sel 6 sampai 20. Notebook menyimpan respons asli USGS di folder samples/, memeriksa fitur GeoJSON, dan menyimpan hasilnya di tabel poll, quake, dan quake_version. View latest_quake memilih versi terbaru untuk setiap ID gempa. Hasil tiga query dan jawaban analitis dapat dilihat di sel 18 dan 20.
 5. Jalankan sel 22 untuk membuat file streamlit_app.py, lalu jalankan sel 24 untuk memulai dashboard. Buka alamat yang muncul setelah tulisan “Dashboard siap”. Klik “Muat ulang” untuk membaca data terbaru dari PostgreSQL. Untuk melihat hasil replay, jalankan sel 32 dan 34 terlebih dahulu, lalu pilih “Tampilkan replay sampel USGS” pada dashboard.
-PERTANYAAN ANALITIS
+   
+## PERTANYAAN ANALITIS
 1. Gempa terbaru mana yang melampaui ambang magnitudo? Ambang awal adalah magnitudo lebih dari 4,0. Hasil diurutkan dari waktu kejadian terbaru.
 2. Bagaimana sebaran gempa per jam dan kelas kedalaman? Setiap ID gempa dihitung satu kali menggunakan versi terbarunya. Waktu dikelompokkan per jam dalam WIB. Gempa dangkal memiliki kedalaman kurang dari 70 km, gempa menengah dari 70 hingga kurang dari 300 km, dan gempa dalam mulai dari 300 km.
 3. Bagaimana magnitudo berubah sepanjang revisi? Untuk ID gempa yang dipilih, magnitudo setiap versi dibandingkan dengan versi sebelumnya berdasarkan urutan updated_at.
 Pada hasil notebook yang tersimpan, gempa dengan ID nc75473631 memiliki tiga versi dan ketiganya mencatat magnitudo 3,53. Contoh ini menunjukkan bahwa USGS dapat merevisi informasi kejadian sementara nilai magnitudonya tetap. Hasil query dapat berubah ketika kolektor mengambil data baru.
 
-OBSERVASI LANGSUNG MINIMAL 30 MENIT
+## OBSERVASI LANGSUNG MINIMAL 30 MENIT
 1. Pada sel 26, ubah MULAI_OBSERVASI dari False menjadi True, lalu jalankan sel tersebut satu kali. Biarkan kernel, PostgreSQL, dan koneksi internet tetap aktif. Notebook menjadwalkan 32 percobaan polling dengan jarak mulai sekitar 60 detik. Jika sel aktif dijalankan ulang, notebook akan memulai sesi baru dengan run_id berbeda.
 2. Setelah polling selesai, jalankan sel 28 dan 29. Periksa durasi aktual antara polling pertama dan terakhir. Pastikan durasinya mencapai minimal 30 menit. Output juga menunjukkan jumlah polling berhasil dan gagal, fitur yang diterima, ID unik, versi baru, jumlah sampel, median, serta P95.
 3. Simpan notebook beserta outputnya. Bukti observasi tersedia di evidence/live/<run_id>/. Setelah sesi selesai, MULAI_OBSERVASI dapat dikembalikan ke False agar observasi baru hanya dimulai saat diperlukan.
 Median dan P95 dihitung dari selisih antara waktu gempa terjadi dan waktu respons USGS diterima kolektor. Setiap versi yang baru tersimpan menyumbang satu sampel. Karena feed USGS mencakup 24 jam terakhir, polling pertama dapat memuat gempa yang sudah terjadi beberapa jam sebelumnya. Untuk melihat pengaruhnya, bandingkan umur_informasi.csv dengan umur_setelah_polling_awal.csv. Jika jumlah sampel nol, median dan P95 belum tersedia.
 
-PENGUJIAN INTEGRITAS
-
+## PENGUJIAN INTEGRITAS
 Jalankan sel 32 untuk menyiapkan skema uji dan uji_replay. Keduanya berada dalam database gempa_usgs.
 1. Uji replay, sel 34. Notebook membaca file GeoJSON yang sama sebanyak dua kali. Pengiriman kedua seharusnya menambah nol versi baru. Nama file dan hash SHA-256 dicatat agar sampel yang digunakan dapat diperiksa kembali.
 2. Uji payload tidak valid, sel 36. Payload dengan struktur yang salah menghasilkan status error. Pada payload campuran, fitur tanpa ID ditolak dan fitur yang valid tetap tersimpan.
